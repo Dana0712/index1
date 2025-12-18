@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>採購單 - 線上訂購表單</title>
+    <style>
+        /* 簡單的 CSS 樣式讓表單更易讀 */
+        body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; background-color: #f4f4f4; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #333; border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; }
+        .total-row td { font-weight: bold; background-color: #e9f7ff; }
+        .qty-input { width: 60px; text-align: center; }
+        .submit-btn { background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 20px; }
+        .submit-btn:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🛍️ 採購單 - 線上訂購表單</h2>
+
+    <form id="orderForm" action="https://script.google.com/macros/s/AKfycbw_qdrsDiLxlbhSH0P3WNdTLMmjrWbktWNHnjvb52vjQ7lL37NhNsCOsqZr5KFL-Tjj5w/exec" method="POST">
+        
+        <h3>👤 基本資料</h3>
+        <div class="form-group">
+            <label for="name">姓名</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="employee_id">員工編號</label>
+            <input type="text" id="employee_id" name="employee_id" required>
+        </div>
+        <div class="form-group">
+            <label for="factory">廠區</label>
+            <select id="factory" name="factory" required>
+                <option value="">請選擇廠區</option>
+                [cite_start]<option value="台北辦公室">台北辦公室 </option>
+                [cite_start]<option value="桃園觀音廠">桃園觀音廠 </option>
+                [cite_start]<option value="彰化鹿港廠">彰化鹿港廠 </option>
+                [cite_start]<option value="高雄大寮廠">高雄大寮廠 </option>
+                [cite_start]<option value="屏東九如廠">屏東九如廠 </option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="phone">聯絡電話/分機</label>
+            <input type="text" id="phone" name="phone" required>
+        </div>
+        <div class="form-group">
+            <label for="email">電子信箱 (Email)</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <h3>🛒 商品列表</h3>
+        <table id="productTable">
+            <thead>
+                <tr>
+                    <th>項次</th>
+                    <th>品名 (每箱入數)</th>
+                    <th>優惠價/箱</th>
+                    <th>數量/箱</th>
+                    <th>小計</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-price="5000">
+                    <td>1</td>
+                    <td>108142 Cuvee weib trocken '23 (每箱6入) </td>
+                    <td>$5,000 </td>
+                    <td><input type="number" name="qty_1" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="5000">
+                    <td>2</td>
+                    <td>106204 Scheurebe fruchtig Grohl '21 (每箱6入) </td>
+                    <td>$5,000 </td>
+                    <td><input type="number" name="qty_2" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                 <tr data-price="5000">
+                    <td>3</td>
+                    <td>106915 Schifger Riesling Alte Roben Feinherb '22 (每箱6入) </td>
+                    <td>$5,000 </td>
+                    <td><input type="number" name="qty_3" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                 <tr data-price="5000">
+                    <td>4</td>
+                    <td>106900 Tangerine Tree Riesling '22 (每箱6入) </td>
+                    <td>$5,000 </td>
+                    <td><input type="number" name="qty_4" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="5000">
+                    <td>5</td>
+                    <td>107085 Weiburgunder Tonmergel Trocken '22 (每箱6入) </td>
+                    <td>$5,000 </td>
+                    <td><input type="number" name="qty_5" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="8000">
+                    <td>6</td>
+                    <td>107915 Ruppertsberger Chardonnay '22 (每箱6入) </td>
+                    <td>$8,000 </td>
+                    <td><input type="number" name="qty_6" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="8000">
+                    <td>7</td>
+                    <td>107001 Ruppertsberger Spieb Riesling VDO. [cite_start]Erste Lage '22 (每箱6入) </td>
+                    <td>$8,000 </td>
+                    <td><input type="number" name="qty_7" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="80000">
+                    <td>8</td>
+                    <td>105722 Languedoc '21 (每箱12入) </td>
+                    <td>$80,000 </td>
+                    <td><input type="number" name="qty_8" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="8000">
+                    <td>9</td>
+                    <td>105806 Reserva Edicion Limitada '19 (每箱12入) </td>
+                    <td>$8,000 </td>
+                    <td><input type="number" name="qty_9" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="8000">
+                    <td>10</td>
+                    <td>105669 Timeless Rosso del Veneto '19 (每箱12入) </td>
+                    <td>$8,000 </td>
+                    <td><input type="number" name="qty_10" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="10000">
+                    <td>11</td>
+                    <td>106677 Bellmunt Priorat Tinto '19 (每箱12入) </td>
+                    <td>$10,000 </td>
+                    <td><input type="number" name="qty_11" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="10000">
+                    <td>12</td>
+                    <td>105801 Chateau Herve Laroque Le Menhir '20 (每箱12入) </td>
+                    <td>$10,000 </td>
+                    <td><input type="number" name="qty_12" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="10000">
+                    <td>13</td>
+                    <td>104317 Espiritu 1901 '17 (每箱12入) </td>
+                    <td>$10,000 </td>
+                    <td><input type="number" name="qty_13" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="10000">
+                    <td>14</td>
+                    <td>108143 Finca Villacreces '19 (每箱12入) </td>
+                    <td>$10,000 </td>
+                    <td><input type="number" name="qty_14" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                <tr data-price="10000">
+                    <td>15</td>
+                    <td>107074 Asinaccio Vino Nobile di Momtepulciano '20 (每箱12入) </td>
+                    <td>$10,000 </td>
+                    <td><input type="number" name="qty_15" class="qty-input" min="0" value="0" onchange="calculateTotal()"></td>
+                    <td class="subtotal">$0</td>
+                </tr>
+                
+                <tr class="total-row">
+                    <td colspan="4" style="text-align: right;">總金額</td>
+                    <td id="grandTotal">$0</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <button type="submit" class="submit-btn">✅ 送出訂購單</button>
+    </form>
+</div>
+
+<script>
+    /**
+     * JavaScript 函式：自動計算購物車總金額
+     */
+    function calculateTotal() {
+        let grandTotal = 0;
+        const tableBody = document.querySelector('#productTable tbody');
+        
+        // 遍歷商品行
+        tableBody.querySelectorAll('tr[data-price]').forEach(row => {
+            const price = parseInt(row.getAttribute('data-price')); // 獲取價格
+            const quantityInput = row.querySelector('.qty-input');
+            
+            // 確保數量是有效數字且不小於 0
+            let quantity = parseInt(quantityInput.value) || 0;
+            if (quantity < 0) {
+                quantity = 0;
+                quantityInput.value = 0; // 修正顯示值
+            }
+
+            const subtotal = price * quantity; // 計算小計
+            grandTotal += subtotal; // 累加到總金額
+
+            // 更新小計欄位
+            row.querySelector('.subtotal').textContent = '$' + subtotal.toLocaleString();
+        });
+
+        // 更新總金額欄位
+        document.getElementById('grandTotal').textContent = '$' + grandTotal.toLocaleString();
+    }
+
+    // 初始化計算一次，確保顯示正確的 $0
+    document.addEventListener('DOMContentLoaded', calculateTotal);
+</script>
+
+</body>
+</html>
